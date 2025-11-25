@@ -1,0 +1,118 @@
+{% extends "base.html" %} {# Isso carrega seu cabeçalho e o fundo azul #}
+
+{% block content %}
+
+<div class="dashboard-container">
+    <h1 class="dashboard-title">📈 Análise de Desempenho Financeiro</h1>
+
+    <section class="summary-cards">
+        <div class="card green">
+            <h2>Entradas (Hoje)</h2>
+            <p>R$ {{ totais_hoje.entradas }}</p>
+        </div>
+        <div class="card red">
+            <h2>Saídas (Hoje)</h2>
+            <p>R$ {{ totais_hoje.saidas }}</p>
+        </div>
+        <div class="card blue">
+            <h2>Lucro (Geral)</h2> {# Mudei para Geral, pois a lógica atual calcula o total #}
+            <p>R$ {{ lucro_mensal }}</p>
+        </div>
+        <div class="card purple">
+            <h2>Balanço (Geral)</h2> {# Mudei para Geral #}
+            <p>R$ {{ balanco_anual }}</p>
+        </div>
+    </section>
+
+    <section class="chart-section">
+        <div class="chart-box">
+            <h3>Desempenho Anual (Entradas vs. Saídas)</h3>
+            <canvas id="monthlyChart"></canvas>
+        </div>
+
+        <div class="chart-box">
+            <h3>Desempenho Mensal (Lucro Diário)</h3>
+            <canvas id="dailyChart"></canvas> {# Vamos deixar este como placeholder por enquanto #}
+        </div>
+    </section>
+
+    <div class="action-links">
+        <a class="button primary" href="{{ url_for('entrada') }}">➕ Registrar Nova Entrada</a>
+        <a class="button secondary" href="{{ url_for('saida') }}">➖ Registrar Nova Saída</a>
+    </div>
+</div>
+
+{# --- SCRIPTS DE GRÁFICOS --- #}
+<script src="{{ url_for('static', filename='chart.min.js') }}"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Dados de Entradas/Saídas (Injetados pelo Flask/Jinja)
+        const monthlyLabels = JSON.parse('{{ labels_mensais | tojson }}'); 
+        const monthlyEntries = JSON.parse('{{ entradas_mensais | tojson }}'); 
+        const monthlyExits = JSON.parse('{{ saidas_mensais | tojson }}'); 
+
+        // Gráfico Mensal (Desempenho Anual: Entradas vs. Saídas)
+        const monthlyCtx = document.getElementById('monthlyChart');
+        if (monthlyCtx) { // Verifica se o canvas existe
+            new Chart(monthlyCtx.getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels: monthlyLabels,
+                    datasets: [{
+                        label: 'Entradas',
+                        data: monthlyEntries,
+                        backgroundColor: 'rgba(75, 192, 192, 0.7)',
+                        borderColor: 'rgba(75, 192, 192, 1)',
+                        borderWidth: 1
+                    },
+                    {
+                        label: 'Saídas',
+                        data: monthlyExits,
+                        backgroundColor: 'rgba(255, 99, 132, 0.7)',
+                        borderColor: 'rgba(255, 99, 132, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false, // Permite ajustar o tamanho
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+
+        // Gráfico Diário (Por enquanto, apenas um placeholder ou vazio)
+        // Você precisaria de lógica no Python para gerar 'dailyLabels' e 'dailyProfits'
+        const dailyCtx = document.getElementById('dailyChart');
+        if (dailyCtx) {
+            new Chart(dailyCtx.getContext('2d'), {
+                type: 'line', // Ou outro tipo
+                data: {
+                    labels: ['Dia 1', 'Dia 2', 'Dia 3'], // Placeholder
+                    datasets: [{
+                        label: 'Lucro Diário',
+                        data: [0, 0, 0], // Placeholder
+                        backgroundColor: 'rgba(54, 162, 235, 0.7)',
+                        borderColor: 'rgba(54, 162, 235, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+    });
+</script>
+
+{% endblock %}

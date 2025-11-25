@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Eletrolight - Controle de Caixa</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #003366, #0099cc);
+            color: white;
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 1.1em;
+            margin-bottom: 40px;
+        }
+
+        a {
+            display: inline-block;
+            background: white;
+            color: #003366;
+            padding: 15px 30px;
+            margin: 10px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        a:hover {
+            background: #ffcc00;
+            color: #003366;
+        }
+
+        footer {
+            margin-top: 80px;
+            font-size: 0.9em;
+            color: #d9eaf7;
+        }
+    </style>
+</head>
+<body>
+    <div style="text-align: center; margin-top: 20px;">
+    <img src="{{ url_for('static', filename='logo.png') }}" 
+         alt="Logo Eletrolight"
+         style="height: 500px; ">
+</div>
+    
+
+    <a href="/entrada">Registrar Entrada</a>
+    <a href="/saida">Registrar Saída</a>
+    <a href="/dashboard">Ver Dashboard</a>
+
+    <footer>© 2025 - Sistema de Controle Eletrolight</footer>
+</body>
+</html>

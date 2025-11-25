@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Eletrolight - Análise de Mercado</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Lado Esquerdo (logo + título) -->
+        <div class="left">
+           
+
+        </div>
+
+        <!-- Lado Direito (menu e conteúdo) -->
+        <div class="right">
+            <nav class="menu">
+                <a href="{{ url_for('entrada') }}" class="btn">ENTRADA</a>
+                <a href="{{ url_for('saida') }}" class="btn orange">SAÍDA</a>
+                <a href="{{ url_for('dashboard') }}" class="btn">DASHBOARD</a>
+            </nav>
+
+            <!-- Aqui entra o conteúdo de cada página -->
+            <main class="content">
+                {% block content %}{% endblock %}
+            </main>
+        </div>
+    </div>
+</body>
+</html>

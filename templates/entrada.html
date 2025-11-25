@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="content-wrapper"> 
+
+    <div class="form-container">
+        <h2><i>➕</i> Nova Entrada</h2>
+
+        <form action="{{ url_for('entrada') }}" method="POST" class="styled-form">
+            <label>Descrição:</label>
+            <input type="text" name="descricao" required>
+
+            <label>Valor (R$):</label>
+            <input type="number" step="0.01" name="valor" required>
+
+            <label>Data:</label>
+            <input type="date" name="data" required>
+
+            <button type="submit">Salvar</button> 
+        </form>
+
+        <a class="voltar" href="{{ url_for('index') }}">← Voltar</a>
+    </div>
+
+    <h3 class="tabela-titulo">Entradas registradas</h3>
+
+    <table class="styled-table">
+        <thead> 
+            <tr>
+                <th>Descrição</th>
+                <th>Valor</th>
+                <th>Data</th>
+                <th>Ação</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for item in entradas %}
+            <tr>
+                <td>{{ item[1] }}</td>
+                <td>R$ {{ item[2] }}</td>
+                <td>{{ item[3] }}</td>
+                <td>
+                    <a class="delete" href="{{ url_for('delete_entrada', id=item[0]) }}">
+                        Excluir
+                    </a>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+</div> 
+{% endblock %}
